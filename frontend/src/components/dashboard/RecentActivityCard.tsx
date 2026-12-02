@@ -29,7 +29,7 @@ export default function RecentActivityCard() {
     return (
         // 1. Added flex-col, justify-between, and overflow-hidden
         <div className='bg-[#E5B85C] text-[#161111] p-4 rounded-xs h-full flex flex-col gap-1 overflow-y-auto'>
-            <h1 className='font-bold'>Today's Activities</h1>
+            <h1 className='font-bold mb-2'>Today's Activities</h1>
 
             {stats.map((stat) => (
                 <div key={stat.problem} className='mb-2'>
