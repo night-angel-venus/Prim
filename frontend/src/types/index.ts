@@ -60,7 +60,7 @@ export interface Report {
     description: string;
     solution: string;
     reported_by: string;
-    report_date: string; // Dates come back as strings (e.g., "2026-11-05")
+    date: string; // Dates come back as strings (e.g., "2026-11-05")
 }
 
 export interface Deadline {
@@ -84,10 +84,9 @@ export interface TiktokStats {
     count_applicants_current_month: number;
 }
 
-export interface FedexStats {
-    count_visits: number;
-    recent_visit_date: string | null;
-    recent_visit_reason: string | null;
+export interface ActivityStats {
+    problem: string | null;
+    reported_by: string | null;
 }
 
 export interface ReportsStats {

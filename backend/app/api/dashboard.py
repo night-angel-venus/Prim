@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, Query, HTTPException, status
+from fastapi import APIRouter, Depends
 from app.models import (
     Employee,
     StatusEnum,
@@ -13,15 +13,15 @@ from app.models import (
 from app.schemas import (
     DashboardEmployees,
     DashboardTiktok,
-    DashboardFedex,
+    DashboardActivityLog,
     DashboardReports,
 )
 
-from typing import List, Optional
+from typing import List
 from app.database import get_db
 from sqlalchemy.orm import Session
-from sqlalchemy import func, extract
-from datetime import datetime
+from sqlalchemy import func, extract, Date, cast
+from datetime import datetime, date
 
 """
 GET /dashboard/employees
@@ -122,33 +122,31 @@ def get_tiktok_live_stats(db: Session = Depends(get_db)):
     )
 
 
-@router.get("/fedex", response_model=DashboardFedex)
-def get_fedex_stats(db: Session = Depends(get_db)):
+@router.get("/recent-activity", response_model=List[DashboardActivityLog])
+def get_recent_activity(db:Session = Depends(get_db)):
 
-    count_visits = db.query(func.count(Fedex.id)).scalar() or 0
+    today = date.today() 
 
-    recent_visit = db.query(Fedex).order_by(Fedex.visit_date.desc()).first()
+    recent_activity = db.query(
+        Report
+    ).filter(
+        cast(Report.date, Date)==today
+    ).order_by(
+        Report.date.desc()
+    ).limit(5).all()
 
-    if recent_visit:
-        recent_date = str(recent_visit.visit_date)
-        recent_reason = recent_visit.visit_reason
-    else:
-        recent_date = None
-        recent_reason = None
+    if not recent_activity:
+        return []
 
-    return DashboardFedex(
-        count_visits=count_visits,
-        recent_visit_date=recent_date,
-        recent_visit_reason=recent_reason,
-    )
-
+    return recent_activity
 
 @router.get("/reports", response_model=DashboardReports)
 def get_reports(db: Session = Depends(get_db)):
     
     # Hardcoded to test
-    current_month = 11
-    current_year = 2026
+    
+    current_month = datetime.now().month
+    current_year = datetime.now().year
 
     # Use func.month() and func.year()
     reports_resolved = db.query(func.count(Report.id)).filter(

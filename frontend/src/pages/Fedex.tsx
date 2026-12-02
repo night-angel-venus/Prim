@@ -8,7 +8,6 @@ import { Input } from "../components/ui/input";
 function FedexPage() {
     const [fedexLogs, setFedexLogs] = useState<Fedex[]>([]);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState('');
 
     const [companionFilter, setCompanionFilter] = useState('');
     const [reasonFilter, setReasonFilter] = useState('');
@@ -25,9 +24,8 @@ function FedexPage() {
         try {
             const data = await getFedex(debouncedCompanion, debouncedReason);
             setFedexLogs(data);
-            setError('');
+           
         } catch (err) {
-            setError('Failed to fetch FedEx logs.');
         } finally {
             setLoading(false);
         }
@@ -87,7 +85,10 @@ function FedexPage() {
                             
                             <section className="flex flex-col gap-4">
                                 <div>
-                                    <h1 className="text-2xl font-bold">{log.visit_date}</h1>
+                                    <h1 className="text-2xl font-bold">
+                                    {new Date(log.visit_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year:'numeric' })}
+
+                                    </h1>
                                     <h3 className="text-sm font-semibold text-gray-700">{log.visit_reason}</h3>
                                 </div>
 

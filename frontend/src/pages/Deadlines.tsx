@@ -86,7 +86,6 @@ function DeadlinesPage() {
                                 <span className="flex flex-row gap-1 text-xs font-bold text-center mx-2 items-center py-1">
                                     Filters <Filter className="size-3"/>  
                                 </span>
-                                <TabsTrigger value="" className="data-active:bg-[#161111] data-active:hover:text-[#e5b85c] data-active:text-[#e5b85c] text-xs bg-[#e5b85c] text-[#161111] cursor-pointer">All</TabsTrigger>
                                 <TabsTrigger value="false" className="data-active:bg-[#161111] data-active:hover:text-[#e5b85c] data-active:text-[#e5b85c] text-xs bg-[#e5b85c] text-[#161111] cursor-pointer">Pending</TabsTrigger>
                                 <TabsTrigger value="true" className="data-active:bg-[#161111] data-active:hover:text-[#e5b85c] data-active:text-[#e5b85c] text-xs bg-[#e5b85c] text-[#161111] cursor-pointer">Completed</TabsTrigger>
                             </TabsList>
@@ -143,7 +142,9 @@ function DeadlinesPage() {
                                     />
                                 </TableCell>
                                 <TableCell className={`max-w-[150px] truncate ${d.completed ? 'line-through text-gray-500' : ''}`}>
-                                    {d.due_date}
+                                   
+                                    {new Date(d.due_date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year:'numeric' })}
+
                                 </TableCell>
                                 <TableCell className={`max-w-[200px] truncate font-medium ${d.completed ? 'line-through text-gray-500' : ''}`}>
                                     {d.title}

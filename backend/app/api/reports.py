@@ -30,7 +30,7 @@ def get_reports(
     if solution:
         query = query.filter(Report.solution.ilike(f"%{solution}%"))
 
-    reports = query.all()
+    reports = query.order_by(Report.date.desc()).all()
 
     if not reports:
         return [] 

@@ -98,7 +98,6 @@ export default function TiktokModal({ isOpen, onClose, onSubmit, initialData }: 
                                     <Input 
                                         id="hosts" 
                                         autoComplete="off" 
-                                        placeholder="e.g. Ms. Hazel, Ms. Cheska"
                                         value={formHosts} 
                                         onChange={(e) => setFormHosts(e.target.value)} 
                                         required 

@@ -57,7 +57,7 @@ export default function ReportModal({ isOpen, onClose, onSubmit, initialData }: 
                             <FieldGroup className='flex flex-col gap-4'>
                                 
                                 <Field>
-                                    <FieldLabel htmlFor="problem">Problem</FieldLabel>
+                                    <FieldLabel htmlFor="problem">Problem/Task</FieldLabel>
                                     <Input 
                                         id="problem" 
                                         autoComplete="off" 
@@ -81,7 +81,7 @@ export default function ReportModal({ isOpen, onClose, onSubmit, initialData }: 
                                 </Field>
 
                                 <Field>
-                                    <FieldLabel htmlFor="solution">Solution</FieldLabel>
+                                    <FieldLabel htmlFor="solution">Solution/Action</FieldLabel>
                                     <Textarea 
                                         id="solution" 
                                         placeholder="" 

@@ -29,7 +29,7 @@ export default function TiktokStatsCard() {
                 {/* Left side text */}
                 <div className='flex flex-col gap-1 justify-center min-w-0'>
                     <div className='flex flex-row gap-2 mb-1'>
-                        <img src="/public/tiktok_logo.svg" alt="tiktok logo" className='h-6' />
+                        <img src="/tiktok_logo.svg" alt="tiktok logo" className='h-6' />
                     </div>
                     <div className='flex flex-row items-baseline gap-2 justify-between'>
                         <h3 className='m-0 text-3xl font-bold'>{stats.count_tiktok_lives}</h3>

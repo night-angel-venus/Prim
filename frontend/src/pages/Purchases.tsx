@@ -94,6 +94,7 @@ function PurchasesPage() {
                                 <SelectItem value="">All Sources</SelectItem>
                                 <SelectItem value="Shopee">Shopee</SelectItem>
                                 <SelectItem value="TikTok Shop">TikTok Shop</SelectItem>
+                                <SelectItem value="Physical Store">Physical Store</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>
@@ -123,7 +124,10 @@ function PurchasesPage() {
                     <TableBody>
                         {purchases.map((p) => (
                             <TableRow key={p.id}>
-                                <TableCell className="max-w-[120px] truncate">{p.purchase_date}</TableCell>
+                                <TableCell className="max-w-[120px] truncate">
+                                    {new Date(p.purchase_date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year:'numeric' })}
+
+                                </TableCell>
                                 <TableCell>{p.source}</TableCell>
                                 <TableCell className="max-w-[200px] truncate">{p.item}</TableCell>
                                 <TableCell>₱{p.price}</TableCell>

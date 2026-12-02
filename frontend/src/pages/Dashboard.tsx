@@ -1,6 +1,6 @@
 import EmployeeStatsCard from "../components/dashboard/EmployeeStatsCard";
 import TiktokStatsCard from "../components/dashboard/TiktokStatsCard";
-import FedexStatsCard from "../components/dashboard/FedexStatsCard";
+import RecentActivityCard from "../components/dashboard/RecentActivityCard";
 import GeneralStatsCard from "../components/dashboard/GeneralStatsCard";
 
 function Dashboard() {
@@ -31,7 +31,7 @@ function Dashboard() {
 
         {/* FedEx (Right Side, spans both rows) */}
         <div className="col-span-1 row-span-2 min-h-0">
-          <FedexStatsCard />
+          <RecentActivityCard />
         </div>
 
         {/* General Stats (Bottom Left) */}

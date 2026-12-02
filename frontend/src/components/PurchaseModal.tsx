@@ -108,6 +108,7 @@ export default function PurchaseModal({ isOpen, onClose, onSubmit, initialData }
                                         <SelectContent>
                                             <SelectItem value="Shopee">Shopee</SelectItem>
                                             <SelectItem value="TikTok Shop">TikTok Shop</SelectItem>
+                                            <SelectItem value="Physical Store">Physical Store</SelectItem>
                                         </SelectContent>
                                     </Select>
                                 </Field>
@@ -118,7 +119,6 @@ export default function PurchaseModal({ isOpen, onClose, onSubmit, initialData }
                                     <Input 
                                         id="item" 
                                         autoComplete="off" 
-                                        placeholder="e.g. Epson 003 Ink"
                                         value={formItem} 
                                         onChange={(e) => setFormItem(e.target.value)} 
                                         required 
@@ -146,7 +146,6 @@ export default function PurchaseModal({ isOpen, onClose, onSubmit, initialData }
                                     <Input 
                                         id="beneficiary" 
                                         autoComplete="off" 
-                                        placeholder="e.g. Accounting Printer"
                                         value={formBeneficiary} 
                                         onChange={(e) => setFormBeneficiary(e.target.value)} 
                                         required 

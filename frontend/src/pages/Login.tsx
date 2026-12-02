@@ -4,15 +4,9 @@ import api from "../api";
 
 import {
     Field,
-    FieldContent,
-    FieldDescription,
-    FieldError,
     FieldGroup,
     FieldLabel,
-    FieldLegend,
-    FieldSeparator,
     FieldSet,
-    FieldTitle,
 } from "../components/ui/field"
 import { Input } from "../components/ui/input";
 import { Button } from "../components/ui/button";
@@ -52,6 +46,15 @@ function Login() {
             <section className="m-auto w-100 bg-[#efe6dd] p-8 rounded-xs">
             
             <img src="/public/Sidebar_logo.svg" alt="" />
+            
+            <div className="flex flex-col items-center">
+                <h1 className="text-3xl font-bold w-full text-center">
+                    BEA
+                </h1>
+                <h1 className="text-lg font-bold w-full text-center">
+                    BizSolv Everyday Archive
+                </h1>
+            </div>
 
             <form onSubmit={handleLogin}>
                 <FieldSet>

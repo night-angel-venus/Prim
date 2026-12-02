@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Phrase } from "../types";
-import { getPhrases, createPhrase, updatePhrase, deletePhrase } from "../services/phrasebankService";
+import { getPhrases, createPhrase, updatePhrase } from "../services/phrasebankService";
 import { TableBody, TableCell, TableHead, TableHeader, TableRow } from "../components/ui/table";
 import { Button } from "../components/ui/button";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "../components/ui/input-group";
@@ -46,12 +46,7 @@ function PhrasebankPage() {
             loadData();
         } catch (err) { alert("Action failed."); }
     };
-
-    const handleDelete = async (id: number) => {
-        if (!window.confirm("Delete this phrase?")) return;
-        try { await deletePhrase(id); loadData(); } catch (err) { alert("Failed to delete."); }
-    };
-
+   
     const handleCopy = (text: string) => {
         navigator.clipboard.writeText(text);
         alert("Copied to clipboard!");

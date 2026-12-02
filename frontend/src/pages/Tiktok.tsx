@@ -4,7 +4,6 @@ import { getTiktok, createTiktok, updateTiktok } from "../services/tiktokService
 import TiktokModal from "../components/TiktokModal";
 import { Tabs, TabsList, TabsTrigger } from "../components/ui/tabs";
 import {
-    Table,
     TableBody,
     TableCell,
     TableHead,
@@ -166,8 +165,12 @@ function TiktokPage() {
                     </TableHeader>
                     <TableBody>
                         {tiktokLogs.map(log => (
-                            <TableRow key={log.id}>
-                                <TableCell className="max-w-[150px] truncate">{log.live_date}</TableCell>
+                            <TableRow key={log.id} className={`${log.no_applicants === 0 ? 'text-[#9a0002] font-bold':'text-[#4DA65A] font-bold'}`}>
+                                <TableCell className="max-w-[150px] truncate">
+                                    
+                                    {new Date(log.live_date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year:'numeric' })}
+
+                                </TableCell>
                                 <TableCell className="max-w-[200px] truncate">{log.hosts}</TableCell>
                                 <TableCell>{log.no_applicants}</TableCell>
                                 <TableCell>

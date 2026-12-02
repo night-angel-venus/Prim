@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from typing import Optional, Dict
 
 class DashboardEmployees(BaseModel):
@@ -11,10 +11,11 @@ class DashboardTiktok(BaseModel):
     count_applicants_per_month: Dict[str, int]
     count_applicants_current_month: int
 
-class DashboardFedex(BaseModel):
-    count_visits: int
-    recent_visit_date: Optional[str] = None
-    recent_visit_reason: Optional[str] = None
+class DashboardActivityLog(BaseModel):
+    problem: str
+    reported_by: str
+
+    model_config = ConfigDict(from_attributes=True)
 
 class DashboardReports(BaseModel):
     count_reports: int

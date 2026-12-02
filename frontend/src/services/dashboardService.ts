@@ -1,5 +1,5 @@
 import api from "../api";
-import type { EmployeeStats, TiktokStats, FedexStats, ReportsStats } from "../types";
+import type { EmployeeStats, TiktokStats, ActivityStats, ReportsStats } from "../types";
 
 export const getEmployeeStats = async () => {
     const response = await api.get<EmployeeStats>('/dashboard/employees');
@@ -11,8 +11,8 @@ export const getTiktokStats = async () => {
     return response.data;
 };
 
-export const getFedexStats = async () => {
-    const response = await api.get<FedexStats>('/dashboard/fedex');
+export const getActivityStats = async () => {
+    const response = await api.get<ActivityStats[]>('/dashboard/recent-activity');
     return response.data;
 };
 
