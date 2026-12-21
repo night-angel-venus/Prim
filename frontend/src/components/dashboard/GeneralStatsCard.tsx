@@ -15,9 +15,13 @@ export default function GeneralStatsCard() {
     if (!stats) return <p>Loading General Stats...</p>;
 
     return (
-        <div className='grid grid-cols-3 gap-3 h-full min-h-[120px]'>
+        <div className='grid grid-cols-4 gap-2 h-full min-h-[120px]'>
+            
+            <div className='p-4 border-r-4 border-[#9a0002]'>
+                <h1 className='text-2xl font-bold'>December Summary</h1>
+            </div>
 
-            <div className='h-35 p-4 bg-[#E5B85C] text-[#161111]'>
+            <div className='h-35 p-4 bg-[#161111] text-[#efe6dd]'>
                 <h1 className='font-bold text-lg'>Tasks/Reports</h1>
 
                 <p className='text-[70px] font-bold'>{stats.count_reports}</p>

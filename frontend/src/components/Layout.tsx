@@ -36,12 +36,12 @@ export default function Layout() {
     const navItems = [
         { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
         { title: "Employees", url: "/employees", icon: Users },
-        { title: "FedEx", url: "/fedex", icon: Plane },
-        { title: "TikTok Live", url: "/tiktok", icon: EighthNote },
-        { title: "Purchases", url: "/purchases", icon: ShoppingCart },
         { title: "Activity Log", url: "/reports", icon: Logs },
-        { title: "Phrasebank", url: "/phrasebank", icon: MessageSquare },
+        { title: "Purchases", url: "/purchases", icon: ShoppingCart },
         { title: "Deadlines", url: "/deadlines", icon: Clock },
+        { title: "TikTok Live", url: "/tiktok", icon: EighthNote },
+        { title: "FedEx", url: "/fedex", icon: Plane },
+        { title: "Phrasebank", url: "/phrasebank", icon: MessageSquare },
         { title: "Accounts", url: "/accounts", icon: UserRoundGroup },
         { title: "Contacts", url: "/contacts", icon: Phone },
     ];

@@ -20,3 +20,13 @@ export const getReportsStats = async () => {
     const response = await api.get<ReportsStats>('/dashboard/reports');
     return response.data;
 };
+
+export const getPurchasesChart = async () => {
+    const res = await api.get<Record<string, number>>('/dashboard/purchases-chart');
+    return res.data;
+};
+
+export const getActivitiesChart = async () => {
+    const res = await api.get<Record<string, number>>('/dashboard/activities-chart');
+    return res.data;
+};

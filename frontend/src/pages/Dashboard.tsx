@@ -1,12 +1,12 @@
 import EmployeeStatsCard from "../components/dashboard/EmployeeStatsCard";
-import TiktokStatsCard from "../components/dashboard/TiktokStatsCard";
 import RecentActivityCard from "../components/dashboard/RecentActivityCard";
 import GeneralStatsCard from "../components/dashboard/GeneralStatsCard";
+import MonthlyChartsCard from "../components/dashboard/MonthlyStatsCard";
 
 function Dashboard() {
   
   return (
-    <div className="flex flex-col h-full w-full gap-4 pb-2
+    <div className="flex flex-col h-full w-full gap-2 pb-2
     ">
       
       <div className="flex justify-between items-end shrink-0">
@@ -20,13 +20,13 @@ function Dashboard() {
       {/* 
         Use a 3x2 Grid. 
         Row 1: TikTok (left, spans 2 cols) and FedEx (right, spans 2 rows).
-        Row 2: General Stats (left, spans 2 cols).
+        Row 2: General Stats (left, spans 2 cols).  
       */}
       <div className="flex-1 grid grid-cols-3 grid-rows-[1fr_auto] gap-2 min-h-0">
         
         {/* TikTok (Top Left) */}
         <div className="col-span-2 min-h-0">
-          <TiktokStatsCard /> 
+          <MonthlyChartsCard/> 
         </div>
 
         {/* FedEx (Right Side, spans both rows) */}

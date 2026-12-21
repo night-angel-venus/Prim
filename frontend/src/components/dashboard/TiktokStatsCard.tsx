@@ -21,7 +21,7 @@ export default function TiktokStatsCard() {
 
     return (
         // 1. The outer container MUST have overflow-hidden and flex-col
-        <div className='bg-[#161111] text-[#efe6dd] p-3 rounded-xs h-full flex flex-col overflow-hidden'>
+        <div className='bg-[#161111] text-[#efe6dd] p-3 rounded-md flex-col overflow-hidden mb-2'>
             
             {/* 2. The grid. Removed the fixed width (w-70) and added min-w-0 */}
             <div className='grid grid-cols-1 md:grid-cols-[auto_1fr] gap-4 h-full w-full min-h-0'>

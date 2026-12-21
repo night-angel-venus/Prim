@@ -7,6 +7,7 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: rootpassword
       MYSQL_DATABASE: primlive
+      TZ: Asia/Manila
     ports:
       - "3307:3306"
     volumes:
@@ -26,6 +27,7 @@ services:
       - DATABASE_URL=mysql+pymysql://root:rootpassword@db:3306/primlive
       - SECRET_KEY=priom2026
       - TEST_MODE=false
+      - TZ=Asia/Manila
     depends_on:
       db:
         condition: service_healthy 

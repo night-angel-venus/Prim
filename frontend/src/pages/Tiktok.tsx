@@ -13,6 +13,7 @@ import {
 import { Button } from "../components/ui/button";
 import { Plus, SearchIcon, Filter } from "lucide-react";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "../components/ui/input-group";
+import TiktokStatsCard from "../components/dashboard/TiktokStatsCard";
 
 function TiktokPage() {
     const [tiktokLogs, setTiktokLogs] = useState<Tiktok[]>([]);
@@ -139,7 +140,7 @@ function TiktokPage() {
                     <Button onClick={handleOpenAdd} className='w-full md:w-24 bg-[#e5b85c] text-[#161111] cursor-pointer hover:bg-[#e5b85c]/60'>
                         <span className="flex flex-row items-center justify-center gap-1">
                             <Plus size={16} />
-                            New Log
+                            New
                         </span>
                     </Button>
                 </section>
@@ -152,6 +153,8 @@ function TiktokPage() {
                 border border-white/60 bg-[#efe6dd]/30 backdrop-blur-md 
                 shadow-[inset_0_4px_12px_rgba(0,0,0,0.15),inset_0_2px_4px_rgba(0,0,0,0.1)]
                 h-[calc(100vh-250px)] overflow-y-auto overflow-x-auto">
+
+                <TiktokStatsCard/>
                 
                 {/* Raw HTML table forces sticky headers and horizontal scrolling on mobile */}
                 <table className="w-full caption-bottom text-sm border-collapse min-w-[600px]">

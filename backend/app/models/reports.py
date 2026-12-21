@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, String, Date, func, Text
 from app.database import Base
-
+from datetime import date
 
 class Report(Base):
     __tablename__ = "reports"
@@ -10,4 +10,5 @@ class Report(Base):
     description = Column(Text, nullable=False)
     solution = Column(Text, nullable=False)
     reported_by = Column(String(50), nullable=False)
-    date = Column(Date, default=func.now())
+    date = Column(Date, default=date.today)
+

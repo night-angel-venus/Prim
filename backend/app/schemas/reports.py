@@ -19,6 +19,7 @@ class ReportResponse(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
+
 class ReportUpdate(BaseModel):
     problem: Optional[str] = None
     description:Optional[str] = None

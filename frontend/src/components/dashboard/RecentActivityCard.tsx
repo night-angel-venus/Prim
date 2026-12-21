@@ -7,16 +7,13 @@ import {
     Item,
     ItemActions,
     ItemContent,
-    ItemDescription,
-    ItemMedia,
     ItemTitle,
 } from "../ui/item"
-import { Button } from '@base-ui/react';
 import { Badge } from '../ui/badge';
+import { CircleCheck } from 'lucide-react';
 
 export default function RecentActivityCard() {
     const [stats, setStats] = useState<ActivityStats[]>([]);
-    const [loading, setLoading] = useState(false)
 
     useEffect(() => {
         getActivityStats().then((data) => {
@@ -28,18 +25,18 @@ export default function RecentActivityCard() {
 
     return (
         // 1. Added flex-col, justify-between, and overflow-hidden
-        <div className='bg-[#E5B85C] text-[#161111] p-4 rounded-xs h-full flex flex-col gap-1 overflow-y-auto'>
-            <h1 className='font-bold mb-2'>Today's Activities</h1>
+        <div className='bg-[#161111] text-[#efe6dd] p-4 rounded-xs h-full flex flex-col gap-1 overflow-y-auto'>
+            <h1 className='font-bold mb-2 underline'>Today's Activities</h1>
 
             {stats.map((stat) => (
                 <div key={stat.problem} className='mb-2'>
-                    <Item className='shadow-sm truncate px-2 py-1 rounded-xl bg-[#efe6dd]'>
-                        <ItemContent>
-                            <ItemTitle className='font-semibold'>{stat.problem}</ItemTitle>
-                            
+                    <Item className='shadow-sm truncate px-2 py-1 rounded-xl bg-[#181818]'>
+                        <ItemContent className='flex flex-row gap-1 truncate items-center text-[#efe6dd]'>
+                            <CircleCheck className="shrink-0 w-4 h-4"/>
+                            <ItemTitle className='font-semibold text-sm'>{stat.problem}</ItemTitle>
                         </ItemContent>
                         <ItemActions>
-                            <Badge className='bg-[#9a0002] truncate'>{stat.reported_by}</Badge>
+                            <Badge variant='destructive' className='not-only:truncate'>{stat.reported_by}</Badge>
                         </ItemActions>
                     </Item>
                 </div>
@@ -47,7 +44,7 @@ export default function RecentActivityCard() {
 
             <Marker variant="separator">
                 <MarkerContent className='text-xs'>
-                    Go to <strong className='text-[#9a0002]/80'>Activity Log</strong> for more
+                    Go to <strong>Activity Log</strong> for more
                 </MarkerContent>
             </Marker>
 

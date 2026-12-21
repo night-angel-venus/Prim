@@ -5,6 +5,7 @@ from typing import List, Optional
 from app.models import Report
 from app.schemas import ReportCreate, ReportUpdate, ReportResponse 
 from sqlalchemy import func
+from datetime import date
 
 
 
@@ -16,6 +17,9 @@ def get_reports(
     reported_by: Optional[str] = Query(None, description="Search who reported"),
     problem: Optional[str] = Query(None, description="Search for a keyword in PROBLEM"),
     solution: Optional[str] = Query(None, description="Search for a keyword in SOLUTION"),
+    date_filter: Optional[date] = Query(None, alias="date", description="Filter by exact date"),
+    page: int = Query(1, ge=1),
+    limit: int = Query(5, ge=1),
     db:Session = Depends(get_db)
 ):
 
@@ -30,7 +34,13 @@ def get_reports(
     if solution:
         query = query.filter(Report.solution.ilike(f"%{solution}%"))
 
-    reports = query.order_by(Report.date.desc()).all()
+    if date_filter:
+        query = query.filter(Report.date == date_filter)
+
+
+    skip = (page - 1) * limit
+
+    reports = query.order_by(Report.date.desc(), Report.id.desc()).offset(skip).limit(limit).all()
 
     if not reports:
         return [] 

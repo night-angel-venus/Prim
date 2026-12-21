@@ -7,6 +7,7 @@ import { TableBody, TableCell, TableHead, TableHeader, TableRow } from "../compo
 import { Button } from "../components/ui/button";
 import { Plus, Filter } from "lucide-react";
 
+
 function Employees() {
     const [employees, setEmployees] = useState<Employee[]>([]);
     const [loading, setLoading] = useState(true);
@@ -65,7 +66,7 @@ function Employees() {
 
                     {/* Department Tabs */}
                     <div>
-                        
+
 
                         <Tabs value={departmentFilter} onValueChange={setDepartmentFilter}>
                             <TabsList className='bg-[#e5b85c] text-[#161111] w-full md:w-auto flex-wrap h-auto'>
@@ -104,6 +105,7 @@ function Employees() {
 
             {/* Responsive Table Container */}
             <main className="mt-5 p-1 rounded-sm border border-white/60 bg-[#efe6dd]/30 backdrop-blur-md shadow-[inset_0_4px_12px_rgba(0,0,0,0.15),inset_0_2px_4px_rgba(0,0,0,0.1)] h-[calc(100vh-250px)] overflow-y-auto overflow-x-auto">
+
                 <table className="w-full caption-bottom text-sm border-collapse min-w-[600px]">
                     <TableHeader>
                         <TableRow className=" hover:bg-[#efe6dd] z-20 border-b ">

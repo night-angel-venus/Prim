@@ -21,7 +21,7 @@ from typing import List
 from app.database import get_db
 from sqlalchemy.orm import Session
 from sqlalchemy import func, extract, Date, cast
-from datetime import datetime, date
+from datetime import datetime, date, time
 
 """
 GET /dashboard/employees
@@ -130,9 +130,9 @@ def get_recent_activity(db:Session = Depends(get_db)):
     recent_activity = db.query(
         Report
     ).filter(
-        cast(Report.date, Date)==today
+        cast(Report.date, Date) == today
     ).order_by(
-        Report.date.desc()
+        Report.id.desc()
     ).limit(5).all()
 
     if not recent_activity:
@@ -170,3 +170,49 @@ def get_reports(db: Session = Depends(get_db)):
         count_purchases=purchases,
         pending=pending_deadlines,
     )
+
+
+@router.get("/purchases-chart")
+def get_monthly_purchases(db:Session = Depends(get_db)):
+    year = datetime.now().year
+
+    monthly_purchases_query = db.query(
+        extract('month', Purchases.purchase_date).label('month'),
+        func.count(Purchases.id)
+    ).filter(
+        extract('year', Purchases.purchase_date) == year
+    ).group_by('month').all()
+
+    month_names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    
+    monthly_purchases = {month:0 for month in month_names}
+    
+    for m_num, count in monthly_purchases_query:
+        month_name = month_names[int(m_num) - 1]
+        monthly_purchases[month_name] = count
+        
+        
+    return monthly_purchases
+    
+    
+
+
+@router.get("/activities-chart")
+def get_activities_chart(db: Session = Depends(get_db)):
+    year = datetime.now().year
+    monthly_activities_query = (
+        db.query(extract('month', Report.date).label('month'), func.count(Report.id))
+        .filter(extract('year', Report.date) == year)
+        .group_by('month')
+        .all()
+    )
+    month_names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+    monthly_activities = {month:0 for month in month_names}
+
+    for m_num, count in monthly_activities_query:
+        month_name = month_names[int(m_num) - 1]
+        monthly_activities[month_name] = count
+    
+    
+    return monthly_activities

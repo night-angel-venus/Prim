@@ -23,7 +23,7 @@ export default function EmployeeStatsCard() {
     }));
 
     return (
-        <div className='grid grid-cols-[auto_1fr] gap-4'>
+        <div className='grid grid-cols-[auto_1fr] gap-3 mb-2'>
             <Card className='w-70 h-45 bg-[#4DA65A] text-[#efe6dd] font-bold rounded-xs'>
                 <CardContent className='flex flex-col'>
                     <p className='text-[70px]'>{stats.count_active}</p>
