@@ -61,6 +61,7 @@ export interface Report {
     solution: string;
     reported_by: string;
     date: string; // Dates come back as strings (e.g., "2026-11-05")
+    media?: string[] | null
 }
 
 export interface Deadline {

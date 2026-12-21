@@ -59,6 +59,7 @@ def create_report(
         description = report.description,
         solution = report.solution,
         reported_by=report.reported_by,
+        media = report.media
     )
 
     db.add(new_report)

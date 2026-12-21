@@ -10,7 +10,7 @@ interface ReportModalProps {
     isOpen: boolean;
     onClose: () => void;
     onSubmit: (data: any) => void;
-    initialData: Report | null; 
+    initialData: Report | null;
 }
 
 export default function ReportModal({ isOpen, onClose, onSubmit, initialData }: ReportModalProps) {
@@ -18,6 +18,7 @@ export default function ReportModal({ isOpen, onClose, onSubmit, initialData }: 
     const [formDescription, setFormDescription] = useState('');
     const [formSolution, setFormSolution] = useState('');
     const [formReportedBy, setFormReportedBy] = useState('');
+    const [mediaList, setMediaList] = useState<string[]>([])
 
     useEffect(() => {
         if (isOpen) {
@@ -26,13 +27,45 @@ export default function ReportModal({ isOpen, onClose, onSubmit, initialData }: 
                 setFormDescription(initialData.description);
                 setFormSolution(initialData.solution);
                 setFormReportedBy(initialData.reported_by);
+                setMediaList(initialData.media || [])
             } else {
-                setFormProblem(''); setFormDescription(''); setFormSolution(''); setFormReportedBy('');
+                setFormProblem('');
+                setFormDescription('');
+                setFormSolution('');
+                setFormReportedBy('');
+                setMediaList([]);
             }
         }
     }, [isOpen, initialData]);
 
     if (!isOpen) return null;
+
+    const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const files = e.target.files;
+        if (!files) return;
+
+        const newList: string[] = [];
+        let filesProcessed = 0;
+
+        Array.from(files).forEach((file) => {
+            const reader = new FileReader();
+
+            reader.onloadend = () => {
+                if (reader.result) {
+                    newList.push(reader.result as string);
+                }
+                filesProcessed++;
+                if (filesProcessed === files.length) {
+                    setMediaList((prev) => [...prev, ...newList]);
+                    e.target.value = ''
+                }
+            }
+            reader.readAsDataURL(file);
+
+        })
+
+
+    }
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -41,6 +74,7 @@ export default function ReportModal({ isOpen, onClose, onSubmit, initialData }: 
             description: formDescription,
             solution: formSolution,
             reported_by: formReportedBy,
+            media: mediaList
         });
     };
 
@@ -55,53 +89,90 @@ export default function ReportModal({ isOpen, onClose, onSubmit, initialData }: 
                     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                         <FieldSet>
                             <FieldGroup className='flex flex-col gap-4'>
-                                
+
                                 <Field>
                                     <FieldLabel htmlFor="problem">Problem/Task</FieldLabel>
-                                    <Input 
-                                        id="problem" 
-                                        autoComplete="off" 
+                                    <Input
+                                        id="problem"
+                                        autoComplete="off"
                                         placeholder=""
-                                        value={formProblem} 
-                                        onChange={(e) => setFormProblem(e.target.value)} 
-                                        required 
-                                    />
-                                </Field>
-
-                                <Field>
-                                    <FieldLabel htmlFor="description">Description</FieldLabel>
-                                    <Textarea 
-                                        id="description" 
-                                        placeholder="" 
-                                        className="min-h-25 resize-y"
-                                        value={formDescription} 
-                                        onChange={(e) => setFormDescription(e.target.value)} 
-                                        required 
-                                    />
-                                </Field>
-
-                                <Field>
-                                    <FieldLabel htmlFor="solution">Solution/Action</FieldLabel>
-                                    <Textarea 
-                                        id="solution" 
-                                        placeholder="" 
-                                        className="min-h-25 resize-y"
-                                        value={formSolution} 
-                                        onChange={(e) => setFormSolution(e.target.value)} 
-                                        required 
+                                        value={formProblem}
+                                        onChange={(e) => setFormProblem(e.target.value)}
+                                        required
                                     />
                                 </Field>
 
                                 <Field>
                                     <FieldLabel htmlFor="reportedBy">Reported By</FieldLabel>
-                                    <Input 
-                                        id="reportedBy" 
-                                        autoComplete="off" 
+                                    <Input
+                                        id="reportedBy"
+                                        autoComplete="off"
                                         placeholder=""
-                                        value={formReportedBy} 
-                                        onChange={(e) => setFormReportedBy(e.target.value)} 
-                                        required 
+                                        value={formReportedBy}
+                                        onChange={(e) => setFormReportedBy(e.target.value)}
+                                        required
                                     />
+                                </Field>
+
+                                <Field>
+                                    <FieldLabel htmlFor="description">Description</FieldLabel>
+                                    <Textarea
+                                        id="description"
+                                        placeholder=""
+                                        className="min-h-25 resize-y"
+                                        value={formDescription}
+                                        onChange={(e) => setFormDescription(e.target.value)}
+                                        required
+                                    />
+                                </Field>
+
+                                <Field>
+                                    <FieldLabel htmlFor="solution">Solution/Action</FieldLabel>
+                                    <Textarea
+                                        id="solution"
+                                        placeholder=""
+                                        className="min-h-25 resize-y"
+                                        value={formSolution}
+                                        onChange={(e) => setFormSolution(e.target.value)}
+                                        required
+                                    />
+                                </Field>
+
+
+
+                                <Field>
+                                    <FieldLabel htmlFor="media">Photo (optional)</FieldLabel>
+                                    <Input
+                                        id="media"
+                                        type="file"
+                                        accept="image/*"
+                                        multiple
+                                        onChange={handleFile}
+                                    />
+
+                                    {mediaList.length > 0 && (
+
+                                        <div className="flex flex-wrap gap-2 mt-2">
+                                            {mediaList.map((b64, index) => (
+                                                <div key={index} className="relative">
+                                                    <img
+                                                        src={b64}
+                                                        alt={`Preview ${index}`}
+                                                        className="max-h-32 rounded-sm border object-contain"
+                                                    />
+                                                    <button
+                                                        type="button"
+                                                        className="absolute top-0 right-0 bg-red-600 text-white text-xs px-1 rounded-bl"
+                                                        onClick={() => setMediaList(mediaList.filter((_, i) => i !== index))}
+                                                    >
+                                                        ✕
+                                                    </button>
+                                                </div>
+                                            ))}
+                                        </div>
+
+
+                                    )}
                                 </Field>
 
                             </FieldGroup>

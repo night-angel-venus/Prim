@@ -1,6 +1,6 @@
 from pydantic import BaseModel, ConfigDict
 from datetime import date as date_type
-from typing import Optional
+from typing import Optional, List
 
 
 class ReportCreate(BaseModel):
@@ -8,6 +8,7 @@ class ReportCreate(BaseModel):
     description:str
     solution:str
     reported_by:str
+    media: Optional[List[str]] = None
 
 class ReportResponse(BaseModel):
     id: int 
@@ -16,6 +17,7 @@ class ReportResponse(BaseModel):
     solution:str
     reported_by:str
     date: date_type
+    media: Optional[List[str]] = None
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -26,5 +28,6 @@ class ReportUpdate(BaseModel):
     solution:Optional[str] = None
     reported_by:Optional[str] = None
     date: Optional[date_type] = None
+    media: Optional[List[str]] = None
    
 
