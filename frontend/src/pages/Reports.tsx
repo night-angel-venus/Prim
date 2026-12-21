@@ -86,7 +86,7 @@ function ReportsPage() {
 
                 {/* LEFT SIDE: Wrapper for list and pagination */}
                 <div className="flex-1 min-w-0 flex flex-col h-full">
-                    
+
                     {/* Scrollable List */}
                     <div className="flex-1 overflow-y-auto pb-4 flex flex-col gap-4 pr-2">
                         {reports.map((r) => (
@@ -114,6 +114,21 @@ function ReportsPage() {
                                         <span className="font-semibold block mb-1">Solution/Action:</span>
                                         <p className="text-gray-700 whitespace-pre-wrap break-words">{r.solution}</p>
                                     </div>
+
+                                    {r.media && r.media.length > 0 && (
+                                        <div className="px-2">
+                                            {
+                                                r.media.map((b64, index) => (
+                                                    <img
+                                                    key={index}
+                                                    src={b64}
+                                                    alt="Report Media"
+                                                    className="max-h-64 rounded-sm border border-gray-300 object-contain"
+                                                    />
+                                                ))
+                                            }
+                                        </div>
+                                    )}
                                 </div>
 
                                 <div className="flex justify-between text-sm mt-2 pt-2 border-t border-gray-300/50">
@@ -140,22 +155,22 @@ function ReportsPage() {
 
                     {/* Pagination Footer (Pinned to bottom) */}
                     <div className="shrink-0 flex flex-row justify-between items-center bg-[#efe6dd] p-2 mt-2 rounded-sm shadow-sm">
-                        <Button 
+                        <Button
                             onClick={() => setPage(p => Math.max(1, p - 1))}
                             disabled={page === 1}
                             className="cursor-pointer bg-[#9a0002] hover:bg-[#9a0002]/30"
                         >
-                            <ArrowBigLeft/>
+                            <ArrowBigLeft />
                         </Button>
-                        
+
                         <p className="font-semibold">Page {page}</p>
-                        
-                        <Button 
+
+                        <Button
                             onClick={() => setPage(p => p + 1)}
-                            disabled={reports.length < 5} 
+                            disabled={reports.length < 5}
                             className="cursor-pointer bg-[#9a0002] hover:bg-[#9a0002]/30"
                         >
-                            <ArrowBigRight/>
+                            <ArrowBigRight />
                         </Button>
                     </div>
                 </div>
@@ -169,7 +184,7 @@ function ReportsPage() {
                                 onClick={handleOpenAdd}
                                 className="bg-[#e5b85c] hover:bg-[#e5b85c]/80 text-[#161111] font-bold cursor-pointer py-1 flex gap-2 w-full px-2 h-7"
                             >
-                                <Plus/> <p>New</p>
+                                <Plus /> <p>New</p>
                             </Button>
                         </div>
 

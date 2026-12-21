@@ -3,6 +3,7 @@ version: '3.8'
 services:
   db:
     image: mysql:8.0
+    command: --sort_buffer_size=32M
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: rootpassword
@@ -25,9 +26,12 @@ services:
       - "8000:8000"
     environment:
       - DATABASE_URL=mysql+pymysql://root:rootpassword@db:3306/primlive
-      - SECRET_KEY=priom2026
+      - SECRET_KEY=prim2026
       - TEST_MODE=false
       - TZ=Asia/Manila
+    volumes:
+      - ./backend/alembic:/app/alembic
+      - ./backend/uploads:/app/uploads
     depends_on:
       db:
         condition: service_healthy 
